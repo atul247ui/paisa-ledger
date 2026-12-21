@@ -123,7 +123,7 @@ export function SavingsGoalsView({
           className="absolute inset-0 w-full h-full object-cover"
         />
         <div className="absolute inset-0 surface-scrim" />
-        <div className="relative p-6 lg:p-8 flex flex-wrap items-end justify-between gap-6 text-white">
+        <div className="photo-overlay relative p-6 lg:p-8 flex flex-wrap items-end justify-between gap-6 text-white">
           <div className="space-y-2 max-w-lg">
             <p className="text-xs font-medium text-[#B8E19A]">Savings Milestones</p>
             <h1 className="font-display text-2xl lg:text-3xl font-bold tracking-tight">

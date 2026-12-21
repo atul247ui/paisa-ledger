@@ -38,6 +38,7 @@ interface UpiWalletsViewProps {
     paytmUpiId: string;
     phonepeUpiId: string;
   }) => Promise<void>;
+  isLight?: boolean;
 }
 
 export function UpiWalletsView({
@@ -50,7 +51,16 @@ export function UpiWalletsView({
   onImportBatch,
   onTestCapture,
   onSaveWallets,
+  isLight = false,
 }: UpiWalletsViewProps) {
+  const chartPalette = {
+    grid: isLight ? '#DDD6C8' : '#262F29',
+    tick: isLight ? '#5B665E' : '#949D96',
+    tickStrong: isLight ? '#3C4740' : '#D8D1C4',
+    tooltipBg: isLight ? '#FAF8F3' : '#232B26',
+    tooltipBorder: isLight ? '#C3BAAB' : '#38453D',
+    tooltipInk: isLight ? '#18221C' : '#EFEAE0',
+  };
   const [editingWallets, setEditingWallets] = useState(false);
   const [ptBalance, setPtBalance] = useState(String(profile.paytmWalletBalance || 0));
   const [ppBalance, setPpBalance] = useState(String(profile.phonepeWalletBalance || 0));
@@ -336,27 +346,31 @@ export function UpiWalletsView({
           <div className="h-[220px] w-full">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={stats.chartData} margin={{ top: 8, right: 8, left: -10, bottom: 0 }}>
-                <CartesianGrid vertical={false} stroke="#262F29" />
+                <CartesianGrid vertical={false} stroke={chartPalette.grid} />
                 <XAxis
                   dataKey="name"
                   axisLine={false}
                   tickLine={false}
-                  tick={{ fill: '#D8D1C4', fontSize: 12 }}
+                  tick={{ fill: chartPalette.tickStrong, fontSize: 12 }}
                 />
                 <YAxis
                   axisLine={false}
                   tickLine={false}
-                  tick={{ fill: '#949D96', fontSize: 11, fontFamily: 'JetBrains Mono, monospace' }}
+                  tick={{ fill: chartPalette.tick, fontSize: 11, fontFamily: 'JetBrains Mono, monospace' }}
                   tickFormatter={(v) => formatCompactMoney(Number(v), currency)}
                 />
                 <Tooltip
                   formatter={(v) => formatMoney(Number(v) || 0, currency)}
                   contentStyle={{
                     borderRadius: '10px',
-                    border: '1px solid #38453D', backgroundColor: '#232B26', color: '#EFEAE0',
+                    border: `1px solid ${chartPalette.tooltipBorder}`,
+                    backgroundColor: chartPalette.tooltipBg,
+                    color: chartPalette.tooltipInk,
                     fontSize: '12px',
                     fontFamily: 'JetBrains Mono, monospace',
                   }}
+                  itemStyle={{ color: chartPalette.tooltipInk }}
+                  labelStyle={{ color: chartPalette.tick }}
                 />
                 <Bar dataKey="amount" radius={[6, 6, 0, 0]} maxBarSize={44}>
                   {stats.chartData.map((entry) => (

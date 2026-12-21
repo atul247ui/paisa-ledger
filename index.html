@@ -22,8 +22,17 @@
       href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
       rel="stylesheet"
     />
+    <script>
+      try {
+        if (localStorage.getItem('paisaledger_theme') === 'light') {
+          document.documentElement.setAttribute('data-theme', 'light');
+          var m = document.querySelector('meta[name="theme-color"]');
+          if (m) m.setAttribute('content', '#F3EFE6');
+        }
+      } catch (e) {}
+    </script>
   </head>
-  <body class="bg-[#141916] text-[#EFEAE0] antialiased selection:bg-[#9AD174]/25 selection:text-[#C5E8AA]">
+  <body class="antialiased selection:bg-[#9AD174]/25 selection:text-[#C5E8AA]">
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

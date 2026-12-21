@@ -52,6 +52,7 @@ interface OverviewViewProps {
   onMarkSubPaid: (sub: Subscription) => Promise<void>;
   onSeedSample?: () => Promise<void>;
   seeding?: boolean;
+  isLight?: boolean;
 }
 
 export function OverviewView({
@@ -69,7 +70,17 @@ export function OverviewView({
   onMarkSubPaid,
   onSeedSample,
   seeding,
+  isLight = false,
 }: OverviewViewProps) {
+  const chartPalette = {
+    grid: isLight ? '#DDD6C8' : '#262F29',
+    tick: isLight ? '#5B665E' : '#949D96',
+    tooltipBg: isLight ? '#FAF8F3' : '#232B26',
+    tooltipBorder: isLight ? '#C3BAAB' : '#38453D',
+    tooltipInk: isLight ? '#18221C' : '#EFEAE0',
+    income: isLight ? '#2B623B' : '#9AD174',
+    expense: isLight ? '#B85334' : '#D97757',
+  };
   const { income, expense, net, paytmSpend, phonepeSpend, paytmCount, phonepeCount, cashback } =
     useMemo(() => {
       let inc = 0;
@@ -347,10 +358,13 @@ export function OverviewView({
                       formatter={(val) => formatMoney(Number(val) || 0, currency)}
                       contentStyle={{
                         borderRadius: '10px',
-                        border: '1px solid #38453D', backgroundColor: '#232B26', color: '#EFEAE0',
+                        border: `1px solid ${chartPalette.tooltipBorder}`,
+                        backgroundColor: chartPalette.tooltipBg,
+                        color: chartPalette.tooltipInk,
                         fontSize: '12px',
                         fontFamily: 'JetBrains Mono, monospace',
                       }}
+                      itemStyle={{ color: chartPalette.tooltipInk }}
                     />
                   </PieChart>
                 </ResponsiveContainer>
@@ -405,18 +419,18 @@ export function OverviewView({
           <div className="flex-1 min-h-[220px] w-full">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={dailyCashFlow} margin={{ top: 8, right: 8, left: -10, bottom: 0 }}>
-                <CartesianGrid vertical={false} stroke="#262F29" />
+                <CartesianGrid vertical={false} stroke={chartPalette.grid} />
                 <XAxis
                   dataKey="day"
                   axisLine={false}
                   tickLine={false}
-                  tick={{ fill: '#949D96', fontSize: 11, fontFamily: 'JetBrains Mono, monospace' }}
+                  tick={{ fill: chartPalette.tick, fontSize: 11, fontFamily: 'JetBrains Mono, monospace' }}
                   interval={2}
                 />
                 <YAxis
                   axisLine={false}
                   tickLine={false}
-                  tick={{ fill: '#949D96', fontSize: 11, fontFamily: 'JetBrains Mono, monospace' }}
+                  tick={{ fill: chartPalette.tick, fontSize: 11, fontFamily: 'JetBrains Mono, monospace' }}
                   tickFormatter={(v) => formatCompactMoney(Number(v), currency)}
                 />
                 <Tooltip
@@ -427,14 +441,18 @@ export function OverviewView({
                   labelFormatter={(label) => `Day ${label}`}
                   contentStyle={{
                     borderRadius: '8px',
-                    border: '1px solid #38453D', backgroundColor: '#232B26', color: '#EFEAE0',
+                    border: `1px solid ${chartPalette.tooltipBorder}`,
+                    backgroundColor: chartPalette.tooltipBg,
+                    color: chartPalette.tooltipInk,
                     boxShadow: 'none',
                     fontSize: '12px',
                     fontFamily: 'JetBrains Mono, monospace',
                   }}
+                  itemStyle={{ color: chartPalette.tooltipInk }}
+                  labelStyle={{ color: chartPalette.tick }}
                 />
-                <Bar dataKey="income" fill="#9AD174" radius={[3, 3, 0, 0]} maxBarSize={14} />
-                <Bar dataKey="expense" fill="#D97757" radius={[3, 3, 0, 0]} maxBarSize={14} />
+                <Bar dataKey="income" fill={chartPalette.income} radius={[3, 3, 0, 0]} maxBarSize={14} />
+                <Bar dataKey="expense" fill={chartPalette.expense} radius={[3, 3, 0, 0]} maxBarSize={14} />
               </BarChart>
             </ResponsiveContainer>
           </div>

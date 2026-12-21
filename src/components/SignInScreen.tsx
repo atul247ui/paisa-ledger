@@ -2,10 +2,17 @@ import { useState } from 'react';
 import { ArrowRight, CalendarDays, PieChart, ShieldCheck, Wallet } from 'lucide-react';
 import { signInWithGoogle } from '@/src/lib/firebase';
 import { PaytmMark, PhonePeMark } from '@/src/components/ChannelMark';
+import { ThemeToggle } from '@/src/components/ThemeToggle';
+import type { ThemeMode } from '@/src/lib/theme';
 
 const DESK_IMAGE = '/src/assets/images/signin_desk_editorial_1797704893076.jpg';
 
-export function SignInScreen() {
+interface SignInScreenProps {
+  theme: ThemeMode;
+  onToggleTheme: () => void;
+}
+
+export function SignInScreen({ theme, onToggleTheme }: SignInScreenProps) {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -42,14 +49,17 @@ export function SignInScreen() {
             Security
           </a>
         </nav>
-        <button
-          type="button"
-          onClick={handleSignIn}
-          disabled={loading}
-          className="btn-primary px-4 py-2 text-xs font-semibold rounded-lg whitespace-nowrap shrink-0 cursor-pointer disabled:opacity-60"
-        >
-          {loading ? 'Signing in...' : 'Continue with Google'}
-        </button>
+        <div className="flex items-center gap-2 shrink-0">
+          <ThemeToggle theme={theme} onToggle={onToggleTheme} />
+          <button
+            type="button"
+            onClick={handleSignIn}
+            disabled={loading}
+            className="btn-primary px-4 py-2 text-xs font-semibold rounded-lg whitespace-nowrap shrink-0 cursor-pointer disabled:opacity-60"
+          >
+            {loading ? 'Signing in...' : 'Continue with Google'}
+          </button>
+        </div>
       </header>
 
       {/* Main editorial two-column split */}
@@ -126,7 +136,7 @@ export function SignInScreen() {
               className="absolute inset-0 w-full h-full object-cover"
             />
             <div className="absolute inset-0 surface-scrim" />
-            <div id="features" className="relative p-8 lg:p-10 text-white space-y-5">
+            <div id="features" className="photo-overlay relative p-8 lg:p-10 text-white space-y-5">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="space-y-1">
                   <div className="flex items-center gap-2 text-sm font-semibold">

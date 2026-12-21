@@ -69,7 +69,9 @@ import { UpiImportModal } from '@/src/components/UpiImportModal';
 import { TransactionModal } from '@/src/components/TransactionModal';
 import { SettingsModal } from '@/src/components/SettingsModal';
 import { ChannelMark } from '@/src/components/ChannelMark';
+import { ThemeToggle } from '@/src/components/ThemeToggle';
 import { OverviewView } from '@/src/components/OverviewView';
+import { useTheme } from '@/src/lib/theme';
 import { TransactionsView } from '@/src/components/TransactionsView';
 import { UpiWalletsView } from '@/src/components/UpiWalletsView';
 import { SubscriptionsView } from '@/src/components/SubscriptionsView';
@@ -99,6 +101,7 @@ const NAV_ITEMS: Array<{ id: NavView; label: string; icon: typeof LayoutDashboar
 ];
 
 function Workspace() {
+  const { theme, isLight, toggleTheme } = useTheme();
   const [authReady, setAuthReady] = useState(false);
   const [user, setUser] = useState<User | null>(null);
   const [profile, setProfile] = useState<UserProfile | null>(null);
@@ -347,7 +350,7 @@ function Workspace() {
   }
 
   if (!user) {
-    return <SignInScreen />;
+    return <SignInScreen theme={theme} onToggleTheme={toggleTheme} />;
   }
 
   const activeProfile: UserProfile = profile || {
@@ -595,6 +598,7 @@ function Workspace() {
 
           {/* Primary action */}
           <div className="flex items-center gap-2 shrink-0">
+            <ThemeToggle theme={theme} onToggle={toggleTheme} />
             <button
               type="button"
               onClick={() => openQuickUpi('paytm')}
@@ -610,7 +614,7 @@ function Workspace() {
         {/* Main viewport */}
         <main className="flex-1 p-4 sm:p-6 lg:p-8 max-w-[1360px] w-full mx-auto space-y-6">
           {capturedEntry && (
-            <section className="rounded-xl bg-[#1F382B] border border-[#315844] p-4 flex flex-wrap items-center justify-between gap-4">
+            <section className="surface-obsidian rounded-xl p-4 flex flex-wrap items-center justify-between gap-4">
               <div className="flex items-center gap-3 min-w-0">
                 <ChannelMark method={capturedEntry.paymentMethod} className="w-8 h-8 shrink-0" />
                 <div className="min-w-0">
@@ -722,6 +726,7 @@ function Workspace() {
                   onMarkSubPaid={handleMarkSubPaid}
                   onSeedSample={handleSeedSample}
                   seeding={seeding}
+                  isLight={isLight}
                 />
               )}
 
@@ -755,6 +760,7 @@ function Workspace() {
                   onImportBatch={handleImportBatch}
                   onTestCapture={handleCaptureAlertText}
                   onSaveWallets={handleSaveWallets}
+                  isLight={isLight}
                 />
               )}
 
