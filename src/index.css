@@ -1,0 +1,203 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-canvas: #141916;
+  --color-surface: #1C221E;
+  --color-surface-raised: #232B26;
+  --color-sidebar: #0F1311;
+  --color-ink: #EFEAE0;
+  --color-ink-secondary: #CBC4B7;
+  --color-muted: #949D96;
+  --color-line: #2B352F;
+  --color-accent: #9AD174;
+  --color-accent-dark: #121A14;
+  --color-paytm: #5FA8D3;
+  --color-paytm-deep: #2B6E99;
+  --color-phonepe: #A48BC7;
+  --color-phonepe-deep: #5E4680;
+  --color-brass: #D8B26E;
+  --color-clay: #D97757;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+    color-scheme: dark;
+  }
+
+  body {
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+
+  :focus-visible {
+    outline: 2px solid #9AD174;
+    outline-offset: 2px;
+  }
+
+  option {
+    background-color: #1C221E;
+    color: #EFEAE0;
+  }
+}
+
+/* Muted pine scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #333F37;
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #47574C;
+}
+
+/* Editorial flat surface system — deep pine, warm parchment, sage & terracotta, zero gradients */
+.canvas-ambient {
+  background-color: #141916;
+}
+
+.card-elevated {
+  background-color: #1C221E;
+  border: 1px solid #2B352F;
+}
+
+.card-interactive {
+  transition: border-color 150ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.card-interactive:hover {
+  border-color: #415047;
+}
+
+.surface-obsidian {
+  background-color: #1F382B;
+  border: 1px solid #315844;
+}
+
+.surface-paytm-subtle {
+  background-color: #17252E;
+  border-color: #284252;
+}
+
+.surface-phonepe-subtle {
+  background-color: #211B29;
+  border-color: #3A2F4A;
+}
+
+.surface-hero-light {
+  background-color: #232B26;
+}
+
+.surface-scrim {
+  background-color: rgba(15, 19, 17, 0.74);
+}
+
+/* Solid tactile buttons — deep ink on sage for signature primary contrast */
+.btn-primary {
+  background-color: #9AD174;
+  color: #121A14;
+  transition: background-color 150ms ease;
+}
+
+.btn-primary:hover:not(:disabled) {
+  background-color: #AEDB8D;
+}
+
+.btn-paytm {
+  background-color: #2B6E99;
+  color: #F4F7F9;
+  transition: background-color 150ms ease;
+}
+
+.btn-paytm:hover:not(:disabled) {
+  background-color: #347EAE;
+}
+
+.btn-phonepe {
+  background-color: #5E4680;
+  color: #F7F4FA;
+  transition: background-color 150ms ease;
+}
+
+.btn-phonepe:hover:not(:disabled) {
+  background-color: #6E5394;
+}
+
+/* Solid flat active navigation row */
+.nav-active-surface {
+  background-color: #28332C;
+  color: #EFEAE0;
+}
+
+/* Solid flat progress bars */
+.bar-ok {
+  background-color: #9AD174;
+}
+
+.bar-warn {
+  background-color: #D8B26E;
+}
+
+.bar-over {
+  background-color: #D97757;
+}
+
+@keyframes modalReveal {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-modal-reveal {
+  animation: modalReveal 160ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes drawerReveal {
+  from {
+    opacity: 0;
+    transform: translateX(-12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.animate-drawer-reveal {
+  animation: drawerReveal 160ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-modal-reveal,
+  .animate-drawer-reveal {
+    animation: none;
+  }
+}

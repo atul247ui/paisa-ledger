@@ -1,0 +1,6 @@
+{
+  "name": "PaisaLedger",
+  "description": "Personal monthly budget, recurring subscription calendar, savings goal tracker, and Paytm/PhonePe UPI expense manager.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

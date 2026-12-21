@@ -1,0 +1,477 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private user budget preferences, wallet reference balances, and category limits.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 80
+        },
+        "monthlyBudget": {
+          "type": "number",
+          "description": "Overall monthly expense target"
+        },
+        "currency": {
+          "type": "string",
+          "enum": ["INR", "USD"]
+        },
+        "paytmWalletBalance": {
+          "type": "number",
+          "description": "User-maintained Paytm wallet reference balance"
+        },
+        "phonepeWalletBalance": {
+          "type": "number",
+          "description": "User-maintained PhonePe wallet reference balance"
+        },
+        "paytmUpiId": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 80
+        },
+        "phonepeUpiId": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 80
+        },
+        "categoryBudgets": {
+          "type": "object",
+          "description": "Map of category name to monthly budget cap (max 20 keys)"
+        },
+        "seeded": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "uid",
+        "displayName",
+        "monthlyBudget",
+        "currency",
+        "paytmWalletBalance",
+        "phonepeWalletBalance",
+        "paytmUpiId",
+        "phonepeUpiId",
+        "categoryBudgets",
+        "seeded",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Transaction": {
+      "title": "Transaction",
+      "description": "A single income or expense entry logged manually or imported from Paytm/PhonePe.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "type": {
+          "type": "string",
+          "enum": ["income", "expense"]
+        },
+        "amount": {
+          "type": "number"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "category": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "paymentMethod": {
+          "type": "string",
+          "enum": ["paytm", "phonepe", "bank", "card", "cash"]
+        },
+        "paymentSubType": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 40
+        },
+        "referenceId": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 64
+        },
+        "tags": {
+          "type": "array",
+          "description": "Up to 8 short custom tags"
+        },
+        "date": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 10,
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "monthKey": {
+          "type": "string",
+          "minLength": 7,
+          "maxLength": 7,
+          "pattern": "^\\d{4}-\\d{2}$"
+        },
+        "note": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 300
+        },
+        "isCashback": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "type",
+        "amount",
+        "title",
+        "category",
+        "paymentMethod",
+        "paymentSubType",
+        "referenceId",
+        "tags",
+        "date",
+        "monthKey",
+        "note",
+        "isCashback",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Subscription": {
+      "title": "Subscription",
+      "description": "A recurring bill or UPI Autopay mandate with renewal tracking.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "amount": {
+          "type": "number"
+        },
+        "billingCycle": {
+          "type": "string",
+          "enum": ["monthly", "quarterly", "yearly"]
+        },
+        "nextRenewalDate": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 10,
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "category": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "paymentMethod": {
+          "type": "string",
+          "enum": ["paytm", "phonepe", "bank", "card", "cash"]
+        },
+        "isAutopay": {
+          "type": "boolean"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["active", "paused"]
+        },
+        "note": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 200
+        },
+        "lastPaidDate": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 10
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "name",
+        "amount",
+        "billingCycle",
+        "nextRenewalDate",
+        "category",
+        "paymentMethod",
+        "isAutopay",
+        "status",
+        "note",
+        "lastPaidDate",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "SavingsGoal": {
+      "title": "SavingsGoal",
+      "description": "A personal savings milestone with target amount, date, and current balance.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "targetAmount": {
+          "type": "number"
+        },
+        "currentAmount": {
+          "type": "number"
+        },
+        "targetDate": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 10,
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "category": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "fundingSource": {
+          "type": "string",
+          "enum": ["paytm", "phonepe", "bank", "card", "cash"]
+        },
+        "note": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 200
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "name",
+        "targetAmount",
+        "currentAmount",
+        "targetDate",
+        "category",
+        "fundingSource",
+        "note",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Friend": {
+      "title": "Friend",
+      "description": "A friend contact for splitting meals/bills and tracking running balances.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "upiId": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 80
+        },
+        "phone": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 20
+        },
+        "note": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 160
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "name",
+        "upiId",
+        "phone",
+        "note",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "SplitEntry": {
+      "title": "SplitEntry",
+      "description": "A bill split share or settlement recorded against a friend account.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "friendId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "friendName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "direction": {
+          "type": "string",
+          "enum": ["they_owe", "i_owe"]
+        },
+        "entryKind": {
+          "type": "string",
+          "enum": ["bill", "settlement"]
+        },
+        "amount": {
+          "type": "number"
+        },
+        "totalBillAmount": {
+          "type": "number"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "category": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "paymentMethod": {
+          "type": "string",
+          "enum": ["paytm", "phonepe", "bank", "card", "cash"]
+        },
+        "date": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 10,
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "note": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 200
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "friendId",
+        "friendName",
+        "direction",
+        "entryKind",
+        "amount",
+        "totalBillAmount",
+        "title",
+        "category",
+        "paymentMethod",
+        "date",
+        "note",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private user budget preferences, UPI wallet balances, and category caps."
+    },
+    "/users/{userId}/transactions/{transactionId}": {
+      "schema": { "$ref": "#/entities/Transaction" },
+      "description": "User income and expense records including Paytm and PhonePe UPI entries."
+    },
+    "/users/{userId}/subscriptions/{subscriptionId}": {
+      "schema": { "$ref": "#/entities/Subscription" },
+      "description": "Recurring subscriptions and UPI Autopay mandates."
+    },
+    "/users/{userId}/savingsGoals/{goalId}": {
+      "schema": { "$ref": "#/entities/SavingsGoal" },
+      "description": "Personal savings milestones and contribution progress."
+    },
+    "/users/{userId}/friends/{friendId}": {
+      "schema": { "$ref": "#/entities/Friend" },
+      "description": "Friend contacts for split bills and running IOU balances."
+    },
+    "/users/{userId}/splitEntries/{entryId}": {
+      "schema": { "$ref": "#/entities/SplitEntry" },
+      "description": "Bill split shares and settlements between the user and their friends."
+    }
+  }
+}
